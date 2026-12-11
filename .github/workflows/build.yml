@@ -11,7 +11,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: unzip -q dead-dawn-android-godot.zip -d game
+        run: |
+          ls -la
+          unzip -q "$(ls -t *.zip | head -n 1)" -d game
+          ls game
       - name: Setup Godot
         run: |
           mkdir -p ~/.local/share/godot/export_templates ~/.config/godot
